@@ -2,8 +2,9 @@
 
 **Prism Pulse** (`prism-pulse-daily`) is a bite-sized daily optical logic puzzle built natively on **Reddit’s Developer Platform (`Devvit Web`)** for **Reddit’s Game of the Day Hackathon 2026**.
 
-- **Live Playable Demo Post on Reddit (`r/PrismPulseGame`):** https://www.reddit.com/r/PrismPulseGame/comments/1y72mjf/prism_pulse_331_20261127_can_you_hit_par_8/
-- **Reddit Developer App Listing:** https://developers.reddit.com/apps/prism-pulse-daily
+- **Live Playable Demo Post on Reddit (`r/prism_pulse_daily_dev`):** https://www.reddit.com/r/prism_pulse_daily_dev/comments/1y9xmze/prism_pulse_335_20261201_can_you_hit_par_4/
+- **Test Subreddit (`devvit-dev-bot` installed for judge access):** https://www.reddit.com/r/prism_pulse_daily_dev/
+- **Reddit Developer App Listing (`v0.0.3` Published):** https://developers.reddit.com/apps/prism-pulse-daily
 - **Public Source Repository:** https://github.com/huyvv533/prism-pulse
 
 Every UTC day (`YYYY-MM-DD`), every Redditor around the world receives the exact same **5×5 optical circuit**—complete with an exhaustively verified **global minimum move count (`Par`)**—and competes for the daily subreddit leaderboard, consecutive daily streaks, and spoiler-free Emoji Grid bragging rights in the comment thread.
@@ -28,7 +29,7 @@ Every UTC day (`YYYY-MM-DD`), every Redditor around the world receives the exact
    - **⭐⭐⭐ Prism Grandmaster:** Ignite all beacons within **`Par` moves** with **no Hints**.
    - **⭐⭐ Optical Architect:** Solve within `Par + 3` moves (or within `Par` using `💡 Align 1 Tile`).
    - **⭐ Beam Explorer:** Solve in `> Par + 3` moves (tap **`↺ Reset Board`** anytime to optimize your score!).
-   - Once solved, click **`💬 Share Grid to Comments`** to post a **spoiler-free 5×5 Emoji Beam Card** straight into the Reddit post’s comment thread (without revealing mirror angles!).
+   - Once solved, click **`💬 Post Score to Thread`** to post a **spoiler-free 5×5 Emoji Beam Card** as your own user reply (`runAs: 'USER'`) inside the post’s stickied **Daily Score Thread** comment (without revealing mirror angles!).
 5. **7-Day Playable Archive:** Open **`🏆 Ranks`** in the top bar to view the live Top 10 Daily Leaderboard, check your career streak, or play any of the previous 6 daily editions!
 
 ---
@@ -42,7 +43,7 @@ Every UTC day (`YYYY-MM-DD`), every Redditor around the world receives the exact
   - Exhaustive state-space solver (`findGlobalOptimalSolution`) proving 100% solvability and computing the exact mathematically minimal `Par` moves in `<1.5 ms` per board.
 - **Anti-Cheat Hono Server & Redis Persistence (`src/server/routes/api.ts`):**
   - Re-simulates submitted `orientations` on the server via `tracePuzzle` before awarding points or recording leaderboard ranks.
-  - Stores daily sorted-set leaderboards (`prism:lb:<YYYY-MM-DD>`), persistent player streaks (`prism:user:<username>:stats`), and idempotent 1-click comment shares (`reddit.submitComment`) in **Devvit Redis**.
+  - Stores daily sorted-set leaderboards (`prism:lb:<YYYY-MM-DD>`), persistent player streaks (`prism:user:<username>:stats`), and idempotent 1-click user-authored replies (`reddit.submitComment` with `runAs: 'USER'`) to the post's stickied score thread in **Devvit Redis**.
 - **Zero-Asset Procedural Web Audio (`src/client/sound.ts`):** Synthesizes crisp pentatonic triangle/sine chimes on rotation, beacon lock, and puzzle victory using native Web Audio oscillators (with instant `🔊/🔇` mute toggle).
 
 ---

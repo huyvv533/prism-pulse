@@ -866,10 +866,10 @@ export const App = () => {
               }}
             >
               {victoryBanner.sharedToComments
-                ? '✅ Posted to Reddit Comments'
+                ? '✅ Posted to Score Thread'
                 : sharingComment
-                  ? 'Posting to Comments...'
-                  : '💬 Share Grid to Comments'}
+                  ? 'Posting to Thread...'
+                  : '💬 Post Score to Thread'}
             </button>
             <span className="relative flex flex-col">
               <button

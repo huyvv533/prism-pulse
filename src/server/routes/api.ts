@@ -23,6 +23,7 @@ import {
   computeUpdatedStats,
   encodeAscendingRankScore,
 } from '../streakLogic';
+import { ensureScoreThreadComment } from '../core/post';
 
 type ErrorResponse = {
   status: 'error';
@@ -443,9 +444,11 @@ api.post('/share-comment', async (c) => {
       username: rawUser,
     });
 
+    const scoreThreadId = await ensureScoreThreadComment(postId);
     await reddit.submitComment({
-      id: postId,
+      id: scoreThreadId,
       text: commentText,
+      runAs: 'USER',
     });
 
     await redis.set(sharedLockKey, '1');
@@ -464,7 +467,7 @@ api.post('/share-comment', async (c) => {
       type: 'shared',
       ok: true,
       alreadyShared: false,
-      message: `Posted your spoiler-free score card to the comments as u/${rawUser}!`,
+      message: `Posted your spoiler-free score card as u/${rawUser} in the stickied score thread!`,
     });
   } catch (error) {
     console.error('Prism Pulse /api/share-comment error:', error);
@@ -472,7 +475,8 @@ api.post('/share-comment', async (c) => {
       type: 'shared',
       ok: false,
       alreadyShared: false,
-      message: 'Copied score card! (Comment posting unavailable right now)',
+      message:
+        'Copied score card! (Allow Reddit comment permission or paste into the stickied score thread)',
     });
   }
 });
